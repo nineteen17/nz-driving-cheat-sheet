@@ -130,13 +130,6 @@ function Brand({ onClick }: { onClick?: () => void }) {
 
 /* ---------------- Shell ---------------- */
 
-const TABS = [
-  { href: "/", label: "Home", icon: "home", tone: "home" },
-  { href: "/situations", label: "Situations", icon: "car", tone: "situations" },
-  { href: "/signs", label: "Signs", icon: "signs", tone: "signs" },
-  { href: "/numbers", label: "Numbers", icon: "gauge", tone: "numbers" },
-] as const;
-
 export function Shell({ nav, search }: { nav: NavGroup[]; search: SearchEntry[] }) {
   const path = usePath();
   const [menu, setMenu] = useState(false);
@@ -146,8 +139,6 @@ export function Shell({ nav, search }: { nav: NavGroup[]; search: SearchEntry[] 
   useEffect(() => {
     document.body.style.overflow = menu || finding ? "hidden" : "";
   }, [menu, finding]);
-
-  const tabActive = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 
   return (
     <>
@@ -160,6 +151,9 @@ export function Shell({ nav, search }: { nav: NavGroup[]; search: SearchEntry[] 
 
       {/* Mobile top bar */}
       <header className="mbar">
+        <button className="icon-btn" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu}>
+          <Menu size={22} />
+        </button>
         <Brand />
         <button className="icon-btn" onClick={() => setFinding(true)} aria-label="Search">
           <SearchIcon size={20} />
@@ -190,19 +184,6 @@ export function Shell({ nav, search }: { nav: NavGroup[]; search: SearchEntry[] 
         <NavTree nav={nav} onPick={() => setMenu(false)} />
       </aside>
 
-      {/* Mobile bottom tabs */}
-      <nav className="tabbar" aria-label="Main">
-        {TABS.map((t) => (
-          <Link key={t.href} href={t.href} className={`tab tone-${t.tone}`} aria-current={tabActive(t.href) ? "page" : undefined}>
-            <span className="tab-icon"><Icon name={t.icon} size={20} strokeWidth={2.1} /></span>
-            <span className="tab-label">{t.label}</span>
-          </Link>
-        ))}
-        <button className={`tab tone-sources`} onClick={() => setMenu(true)} aria-expanded={menu}>
-          <span className="tab-icon"><Menu size={20} strokeWidth={2.1} /></span>
-          <span className="tab-label">All pages</span>
-        </button>
-      </nav>
     </>
   );
 }

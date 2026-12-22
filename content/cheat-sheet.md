@@ -248,14 +248,14 @@ Posted signs always win over the usual limits below.
 
 Every one is a real word. BINGO, SPOT and SLOW were made up for this sheet, so an instructor won’t know them by name. None of them are law.
 
-| When | Word | Stands for |
+| Word | When | Stands for |
 | --- | --- | --- |
-| Before you get in | **POWDERY** | Petrol, Oil, Water, Damage, Electrics, Rubber (tyres), You (fit to drive?) |
-| Starting the car | **BINGO** | Brake, Ignition, No warning lights, Gear, Off with the handbrake |
-| Pulling out or changing lanes | **SMOG** | Signal, Mirrors, Over the shoulder, Go |
-| The whole time you drive | **SPOT** | Scan, Predict, Options, Take action |
-| Coming up to an intersection | **SLOW** | Signal, Lane, Observe, Wait or go |
-| Choosing where to stop | **SCALP** | Safe, Convenient And Legal Position |
+| **POWDERY** | Before you get in | Petrol, Oil, Water, Damage, Electrics, Rubber (tyres), You (fit to drive?) |
+| **BINGO** | Starting the car | Brake, Ignition, No warning lights, Gear, Off with the handbrake |
+| **SMOG** | Pulling out or changing lanes | Signal, Mirrors, Over the shoulder, Go |
+| **SPOT** | The whole time you drive | Scan, Predict, Options, Take action |
+| **SLOW** | Coming up to an intersection | Signal, Lane, Observe, Wait or go |
+| **SCALP** | Choosing where to stop | Safe, Convenient And Legal Position |
 
 An instructor may use other names for the same checks: MSPSL (Mirror, Signal, Position, Speed, Look) for intersections, POM (Prepare, Observe, Move) for pulling out, or LADA (Look, Assess, Decide, Act) for hazards.
 

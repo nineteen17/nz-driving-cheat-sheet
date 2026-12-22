@@ -73,17 +73,17 @@ button { font: inherit; }
 .tree-heading {
   margin: 0 0 0.35rem; padding: 0 0.6rem;
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--faint);
+  color: var(--muted);
 }
 .tree ul { list-style: none; margin: 0; padding: 0; }
 .tree-link {
   display: flex; align-items: center; gap: 0.6rem;
   padding: 0.38rem 0.6rem;
   border-radius: 8px;
-  color: var(--muted); text-decoration: none; font-size: 0.92rem;
+  color: var(--text-soft); text-decoration: none; font-size: 0.92rem;
   border-left: 2px solid transparent;
 }
-.tree-link svg { color: var(--faint); flex-shrink: 0; }
+.tree-link svg { color: var(--muted); flex-shrink: 0; }
 .tree-link:hover { color: var(--text); background: var(--surface); }
 .tree-link[aria-current="page"] {
   color: var(--text); font-weight: 600;
@@ -99,7 +99,7 @@ button { font: inherit; }
   display: flex; align-items: center; gap: 0.5rem;
   padding: 0 0.7rem; height: 38px;
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-  color: var(--faint);
+  color: var(--muted);
 }
 .search-field:focus-within { border-color: var(--muted); }
 .search-field input {
@@ -107,7 +107,7 @@ button { font: inherit; }
   background: none; border: 0; outline: 0;
   color: var(--text); font: inherit; font-size: 0.92rem;
 }
-.search-field input::placeholder { color: var(--faint); }
+.search-field input::placeholder { color: var(--muted); }
 .search-field input::-webkit-search-cancel-button { display: none; }
 .search-field kbd {
   font: inherit; font-size: 0.72rem; color: var(--faint);

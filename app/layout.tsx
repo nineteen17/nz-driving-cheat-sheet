@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Inter } from "next/font/google";
-import { BottomTabs, TopNav } from "@/components/Nav";
+import { BottomTabs, Sidebar } from "@/components/Nav";
 import { getSheet } from "@/lib/content";
 import "./globals.css";
 
@@ -25,14 +25,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-NZ">
       <body className={inter.className}>
-        <TopNav />
-        <main className="main">{children}</main>
-        <footer className="site-foot">
-          <p>
-            A memory aid, not the full road code. <Link href="/sources">Sources</Link>
-            {updated && <> · Updated {updated}</>}
-          </p>
-        </footer>
+        <Sidebar />
+        <div className="content-col">
+          <main className="main">{children}</main>
+          <footer className="site-foot">
+            <p>
+              A memory aid, not the full road code. <Link href="/sources">Sources</Link>
+              {updated && <> · Updated {updated}</>}
+            </p>
+          </footer>
+        </div>
         <BottomTabs />
       </body>
     </html>

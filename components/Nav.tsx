@@ -3,15 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "./Icon";
-import type { IconName, Tone } from "@/lib/content";
-
-const TABS: { href: string; label: string; icon: IconName; tone: Tone }[] = [
-  { href: "/", label: "Home", icon: "home", tone: "home" },
-  { href: "/situations", label: "Situations", icon: "car", tone: "situations" },
-  { href: "/numbers", label: "Numbers", icon: "gauge", tone: "numbers" },
-  { href: "/acronyms", label: "Acronyms", icon: "book", tone: "acronyms" },
-  { href: "/licences", label: "Licences", icon: "id", tone: "licences" },
-];
+import { TABS } from "@/lib/nav";
 
 function useActive() {
   const raw = usePathname() || "/";
@@ -19,30 +11,36 @@ function useActive() {
   return (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 }
 
-export function TopNav() {
+export function Sidebar() {
   const isActive = useActive();
   return (
-    <header className="topnav">
-      <div className="topnav-inner">
-        <Link href="/" className="brand">
-          <span className="brand-mark">NZ</span>
-          <span>Driving cheat sheet</span>
-        </Link>
-        <nav className="topnav-links" aria-label="Main">
-          {TABS.map((t) => (
-            <Link
-              key={t.href}
-              href={t.href}
-              className={`topnav-link tone-${t.tone}`}
-              aria-current={isActive(t.href) ? "page" : undefined}
-            >
-              <Icon name={t.icon} size={16} strokeWidth={2.2} />
-              {t.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-    </header>
+    <aside className="sidebar">
+      <Link href="/" className="brand">
+        <span className="brand-mark">NZ</span>
+        <span className="brand-text">
+          Driving
+          <small>cheat sheet</small>
+        </span>
+      </Link>
+      <nav className="side-links" aria-label="Main">
+        {TABS.map((t) => (
+          <Link
+            key={t.href}
+            href={t.href}
+            className={`side-link tone-${t.tone}`}
+            aria-current={isActive(t.href) ? "page" : undefined}
+          >
+            <span className="side-icon">
+              <Icon name={t.icon} size={18} strokeWidth={2.1} />
+            </span>
+            {t.label}
+          </Link>
+        ))}
+      </nav>
+      <p className="side-note">
+        A memory aid, not the full road code. <Link href="/sources">Sources</Link>
+      </p>
+    </aside>
   );
 }
 

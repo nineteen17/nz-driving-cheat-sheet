@@ -50,45 +50,44 @@ strong { color: var(--text); }
   padding: 1.5rem 16px 2rem;
 }
 
-/* ---------- Top nav (desktop) ---------- */
-.topnav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: color-mix(in srgb, var(--bg-deep) 85%, transparent);
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid var(--border);
+/* ---------- Sidebar (desktop) ---------- */
+@media (min-width: 761px) {
+  body { display: grid; grid-template-columns: 240px minmax(0, 1fr); }
 }
-.topnav-inner {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 0.6rem 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+.content-col { min-width: 0; }
+.sidebar {
+  position: sticky; top: 0;
+  height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column; gap: 1.5rem;
+  padding: 1.25rem 0.85rem;
+  background: var(--bg-deep);
+  border-right: 1px solid var(--border-soft);
 }
-.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--text); text-decoration: none; font-weight: 650; }
+.brand { display: flex; align-items: center; gap: 0.7rem; padding: 0.25rem 0.5rem; color: var(--text); text-decoration: none; font-weight: 700; line-height: 1.15; }
+.brand-text small { display: block; font-size: 0.78rem; font-weight: 500; color: var(--muted); }
 .brand-mark {
   display: grid; place-items: center;
-  width: 32px; height: 32px; border-radius: 9px;
+  width: 36px; height: 36px; border-radius: 10px;
   background: #d9a866;
-  color: var(--on-accent); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.02em;
+  color: var(--on-accent); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em;
 }
-.topnav-links { display: flex; gap: 0.25rem; }
-.topnav-link {
-  display: flex; align-items: center; gap: 0.4rem;
-  padding: 0.45rem 0.8rem; border-radius: 999px;
-  color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500;
+.side-links { display: flex; flex-direction: column; gap: 0.2rem; }
+.side-link {
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.45rem 0.6rem; border-radius: 12px;
+  color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 550;
   transition: background 0.15s, color 0.15s;
 }
-.topnav-link svg { color: var(--c); }
-.topnav-link:hover { background: var(--surface); color: var(--text); }
-.topnav-link[aria-current="page"] {
-  background: color-mix(in srgb, var(--c) 14%, transparent);
-  color: var(--text);
+.side-icon {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 9px;
+  color: var(--c);
+  background: var(--surface);
 }
+.side-link:hover { background: var(--surface); color: var(--text); }
+.side-link[aria-current="page"] { background: var(--surface-2); color: var(--text); }
+.side-link[aria-current="page"] .side-icon { background: var(--c); color: var(--on-accent); }
+.side-note { margin: auto 0 0; padding: 0 0.6rem; font-size: 0.8rem; color: var(--faint); line-height: 1.5; }
 
 /* ---------- Bottom tab bar (mobile) ---------- */
 .tabbar { display: none; }
@@ -111,9 +110,10 @@ strong { color: var(--text); }
   content: ""; display: block; width: 56px; height: 4px; border-radius: 4px;
   background: var(--c); margin-top: 0.9rem;
 }
-.hero-lead .prose p { font-size: 1.1rem; color: var(--muted); margin: 1rem 0 0; max-width: 36rem; }
+.hero-lead p { font-size: 1.1rem; color: var(--muted); margin: 1rem 0 0; max-width: 36rem; }
 
 .section { margin-top: 2.5rem; }
+.section.first { margin-top: 1.5rem; }
 .section-title {
   margin: 0 0 1rem;
   font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
@@ -282,7 +282,7 @@ strong { color: var(--text); }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 760px) {
-  .topnav { display: none; }
+  .sidebar { display: none; }
   .main { padding-top: 1rem; }
 
   .tabbar {
@@ -336,6 +336,6 @@ strong { color: var(--text); }
 }
 
 @media print {
-  .topnav, .tabbar, .chips, .pager, .back { display: none !important; }
+  .sidebar, .tabbar, .chips, .pager, .back { display: none !important; }
   .panel { box-shadow: none; }
 }

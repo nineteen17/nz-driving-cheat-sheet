@@ -1,6 +1,6 @@
-import { Markdown } from "@/components/Markdown";
-import { LinkCard, SituationGrid } from "@/components/ui";
+import { LinkCard } from "@/components/ui";
 import { getSheet } from "@/lib/content";
+import { TABS } from "@/lib/nav";
 
 export default function Home() {
   const s = getSheet();
@@ -9,38 +9,25 @@ export default function Home() {
       <section className="hero">
         <p className="pill">Aotearoa New Zealand · Car drivers</p>
         <h1>{s.title}</h1>
-        {s.intro && (
-          <div className="hero-lead">
-            <Markdown>{s.intro}</Markdown>
-          </div>
-        )}
+        <div className="hero-lead">
+          <p>
+            The NZ road rules you actually need, in short tables you can read at a glance.
+            Pick a section below, find the situation you are in, then do what the row says.
+          </p>
+        </div>
       </section>
 
       <section className="section">
-        <h2 className="section-title">{s.essentialsTitle}</h2>
-        <ol className="essentials">
-          {s.essentials.map((e, i) => (
-            <li key={i} className="essential">
-              <span className="essential-num">{i + 1}</span>
-              <p className="essential-title">{e.title.replace(/\.$/, "")}</p>
-              <p className="essential-text">{e.text}</p>
+        <h2 className="section-title">Sections</h2>
+        <ul className="card-grid">
+          {TABS.filter((t) => t.href !== "/").map((t) => (
+            <li key={t.href}>
+              <LinkCard href={t.href} title={t.label} sub={t.blurb} icon={t.icon} tone={t.tone} />
             </li>
           ))}
-        </ol>
-      </section>
-
-      <section className="section">
-        <h2 className="section-title">{s.situationsTitle}</h2>
-        <SituationGrid situations={s.situations} />
-      </section>
-
-      <section className="section">
-        <h2 className="section-title">Quick reference</h2>
-        <ul className="card-grid">
-          <li><LinkCard href="/numbers" title={s.numbers.title} sub="Speed limits, alcohol, child seats" icon="gauge" /></li>
-          <li><LinkCard href="/acronyms" title={s.acronyms.title} sub="BINGO, SMOG, SLOW, WoF, RUC…" icon="book" /></li>
-          <li><LinkCard href="/licences" title={s.licences.title} sub="Conditions and 2027 changes" icon="id" /></li>
-          <li><LinkCard href="/sources" title={s.sources.title} sub="Where these rules come from" icon="sources" /></li>
+          <li>
+            <LinkCard href="/sources" title="Sources" sub="Where these rules come from." icon="sources" tone="sources" />
+          </li>
         </ul>
       </section>
     </div>

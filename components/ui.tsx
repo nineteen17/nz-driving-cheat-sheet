@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Icon } from "./Icon";
-import type { IconName, Situation, Tone } from "@/lib/content";
+import type { Essential, IconName, Situation, Tone } from "@/lib/content";
 
 export function PageHeader({
   title, eyebrow, lead, icon, tone = "home", back,
@@ -54,10 +54,10 @@ export function SituationGrid({ situations }: { situations: Situation[] }) {
 }
 
 export function LinkCard({
-  href, title, sub, icon,
-}: { href: string; title: string; sub: string; icon: IconName }) {
+  href, title, sub, icon, tone,
+}: { href: string; title: string; sub: string; icon: IconName; tone?: Tone }) {
   return (
-    <Link href={href} className="nav-card">
+    <Link href={href} className={tone ? `nav-card tone-${tone}` : "nav-card"}>
       <span className="badge-icon">
         <Icon name={icon} size={22} strokeWidth={2} />
       </span>
@@ -67,5 +67,22 @@ export function LinkCard({
       </span>
       <ChevronRight className="chev" size={18} aria-hidden />
     </Link>
+  );
+}
+
+export function Essentials({ title, items }: { title: string; items: Essential[] }) {
+  return (
+    <section className="section first">
+      <h2 className="section-title">{title}</h2>
+      <ol className="essentials">
+        {items.map((e, i) => (
+          <li key={i} className="essential">
+            <span className="essential-num">{i + 1}</span>
+            <p className="essential-title">{e.title.replace(/\.$/, "")}</p>
+            <p className="essential-text">{e.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

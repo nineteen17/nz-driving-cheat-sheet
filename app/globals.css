@@ -86,9 +86,9 @@ button { font: inherit; }
 .tree-link svg { color: var(--muted); flex-shrink: 0; }
 .tree-link:hover { color: var(--text); background: var(--surface); }
 .tree-link[aria-current="page"] {
-  color: var(--text); font-weight: 600;
-  background: color-mix(in srgb, var(--c) 12%, var(--bg-deep));
-  border-left-color: var(--c);
+  color: #fff; font-weight: 650;
+  background: color-mix(in srgb, var(--c) 26%, var(--bg-deep));
+  border-left: 3px solid var(--c);
   border-radius: 0 8px 8px 0;
 }
 .tree-link[aria-current="page"] svg { color: var(--c); }

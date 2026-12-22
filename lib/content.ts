@@ -6,8 +6,7 @@ export type IconName =
   | "key" | "signpost" | "roundabout" | "lanes" | "car" | "alert" | "siren" | "parking"
   | "gauge" | "book" | "id" | "sources" | "home" | "list";
 
-export type Tone =
-  | "blue" | "amber" | "violet" | "cyan" | "emerald" | "rose" | "orange" | "indigo" | "pink" | "teal" | "slate";
+export type Tone = "home" | "situations" | "numbers" | "acronyms" | "licences" | "sources";
 
 export type Situation = {
   slug: string;
@@ -22,24 +21,24 @@ export type Situation = {
 export type Essential = { title: string; text: string; tone: Tone };
 
 const SITUATIONS: { match: string; slug: string; short: string; blurb: string; icon: IconName; tone: Tone }[] = [
-  { match: "starting", slug: "starting", short: "Starting the car", blurb: "BINGO, then SMOG to pull out", icon: "key", tone: "blue" },
-  { match: "intersection", slug: "intersections", short: "Intersections", blurb: "SLOW, signs, lights, give way", icon: "signpost", tone: "amber" },
-  { match: "roundabout", slug: "roundabouts", short: "Roundabouts", blurb: "Who goes first, how to signal", icon: "roundabout", tone: "violet" },
-  { match: "changing lanes", slug: "changing-lanes", short: "Changing lanes", blurb: "SMOG, merging, crossing lanes", icon: "lanes", tone: "cyan" },
-  { match: "on the move", slug: "on-the-move", short: "On the move", blurb: "Passing, cyclists, lights, phones", icon: "car", tone: "emerald" },
-  { match: "bridges", slug: "buses-bridges-crashes", short: "Bridges & crashes", blurb: "One-lane bridges, crash duties, drugs", icon: "alert", tone: "rose" },
-  { match: "around people", slug: "people-emergencies", short: "People & emergencies", blurb: "Crossings, school buses, sirens", icon: "siren", tone: "orange" },
-  { match: "parking", slug: "parking", short: "Parking", blurb: "Distances to keep clear", icon: "parking", tone: "indigo" },
+  { match: "starting", slug: "starting", short: "Starting the car", blurb: "BINGO, then SMOG to pull out", icon: "key", tone: "situations" },
+  { match: "intersection", slug: "intersections", short: "Intersections", blurb: "SLOW, signs, lights, give way", icon: "signpost", tone: "situations" },
+  { match: "roundabout", slug: "roundabouts", short: "Roundabouts", blurb: "Who goes first, how to signal", icon: "roundabout", tone: "situations" },
+  { match: "changing lanes", slug: "changing-lanes", short: "Changing lanes", blurb: "SMOG, merging, crossing lanes", icon: "lanes", tone: "situations" },
+  { match: "on the move", slug: "on-the-move", short: "On the move", blurb: "Passing, cyclists, lights, phones", icon: "car", tone: "situations" },
+  { match: "bridges", slug: "buses-bridges-crashes", short: "Bridges & crashes", blurb: "One-lane bridges, crash duties, drugs", icon: "alert", tone: "situations" },
+  { match: "around people", slug: "people-emergencies", short: "People & emergencies", blurb: "Crossings, school buses, sirens", icon: "siren", tone: "situations" },
+  { match: "parking", slug: "parking", short: "Parking", blurb: "Distances to keep clear", icon: "parking", tone: "situations" },
 ];
 
-const ESSENTIAL_TONES: Tone[] = ["blue", "cyan", "amber", "violet", "rose"];
+const ESSENTIAL_TONES: Tone[] = ["home"];
 
 export const SECTION_TONES = {
-  situations: "emerald",
-  numbers: "pink",
-  acronyms: "violet",
-  licences: "amber",
-  sources: "slate",
+  situations: "situations",
+  numbers: "numbers",
+  acronyms: "acronyms",
+  licences: "licences",
+  sources: "sources",
 } as const satisfies Record<string, Tone>;
 
 type Block = { title: string; lines: string[] };
@@ -106,7 +105,7 @@ function parse() {
       short: cfg?.short ?? b.title,
       blurb: cfg?.blurb ?? "",
       icon: cfg?.icon ?? "list",
-      tone: cfg?.tone ?? "slate",
+      tone: cfg?.tone ?? "situations",
       body: text(b.lines),
     };
   });

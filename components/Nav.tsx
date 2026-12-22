@@ -6,11 +6,11 @@ import { Icon } from "./Icon";
 import type { IconName, Tone } from "@/lib/content";
 
 const TABS: { href: string; label: string; icon: IconName; tone: Tone }[] = [
-  { href: "/", label: "Home", icon: "home", tone: "blue" },
-  { href: "/situations", label: "Situations", icon: "car", tone: "emerald" },
-  { href: "/numbers", label: "Numbers", icon: "gauge", tone: "pink" },
-  { href: "/acronyms", label: "Acronyms", icon: "book", tone: "violet" },
-  { href: "/licences", label: "Licences", icon: "id", tone: "amber" },
+  { href: "/", label: "Home", icon: "home", tone: "home" },
+  { href: "/situations", label: "Situations", icon: "car", tone: "situations" },
+  { href: "/numbers", label: "Numbers", icon: "gauge", tone: "numbers" },
+  { href: "/acronyms", label: "Acronyms", icon: "book", tone: "acronyms" },
+  { href: "/licences", label: "Licences", icon: "id", tone: "licences" },
 ];
 
 function useActive() {

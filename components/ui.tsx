@@ -4,7 +4,7 @@ import { Icon } from "./Icon";
 import type { IconName, Situation, Tone } from "@/lib/content";
 
 export function PageHeader({
-  title, eyebrow, lead, icon, tone = "slate", back,
+  title, eyebrow, lead, icon, tone = "home", back,
 }: {
   title: string; eyebrow?: string; lead?: string; icon?: IconName; tone?: Tone;
   back?: { href: string; label: string };
@@ -37,7 +37,7 @@ export function SituationGrid({ situations }: { situations: Situation[] }) {
     <ul className="card-grid">
       {situations.map((s) => (
         <li key={s.slug}>
-          <Link href={`/situations/${s.slug}`} className={`nav-card tone-${s.tone}`}>
+          <Link href={`/situations/${s.slug}`} className="nav-card">
             <span className="badge-icon">
               <Icon name={s.icon} size={22} strokeWidth={2} />
             </span>
@@ -54,10 +54,10 @@ export function SituationGrid({ situations }: { situations: Situation[] }) {
 }
 
 export function LinkCard({
-  href, title, sub, icon, tone,
-}: { href: string; title: string; sub: string; icon: IconName; tone: Tone }) {
+  href, title, sub, icon,
+}: { href: string; title: string; sub: string; icon: IconName }) {
   return (
-    <Link href={href} className={`nav-card tone-${tone}`}>
+    <Link href={href} className="nav-card">
       <span className="badge-icon">
         <Icon name={icon} size={22} strokeWidth={2} />
       </span>

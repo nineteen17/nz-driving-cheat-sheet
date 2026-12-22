@@ -7,9 +7,9 @@ export const metadata: Metadata = { title: "Situations" };
 export default function Situations() {
   const s = getSheet();
   return (
-    <>
-      <PageHeader title={s.situationsTitle} lead="Pick the situation you are in." icon="car" tone="emerald" />
+    <div className="tone-situations">
+      <PageHeader title={s.situationsTitle} lead="Pick the situation you are in." icon="car" tone="situations" />
       <SituationGrid situations={s.situations} />
-    </>
+    </div>
   );
 }

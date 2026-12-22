@@ -36,7 +36,7 @@ export default async function SituationPage({ params }: Props) {
           <Link
             key={x.slug}
             href={`/situations/${x.slug}`}
-            className={`chip tone-${x.tone}`}
+            className="chip"
             aria-current={x.slug === s.slug ? "page" : undefined}
           >
             {x.short}
@@ -57,13 +57,13 @@ export default async function SituationPage({ params }: Props) {
 
       <nav className="pager" aria-label="Next and previous">
         {prev ? (
-          <Link href={`/situations/${prev.slug}`} className={`pager-link tone-${prev.tone}`}>
+          <Link href={`/situations/${prev.slug}`} className="pager-link">
             <ChevronLeft size={18} aria-hidden />
             <span><small>Previous</small>{prev.short}</span>
           </Link>
         ) : <span />}
         {next ? (
-          <Link href={`/situations/${next.slug}`} className={`pager-link next tone-${next.tone}`}>
+          <Link href={`/situations/${next.slug}`} className="pager-link next">
             <span><small>Next</small>{next.short}</span>
             <ChevronRight size={18} aria-hidden />
           </Link>

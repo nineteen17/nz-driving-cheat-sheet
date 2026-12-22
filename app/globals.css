@@ -1,13 +1,13 @@
 /* ---------- Tokens: warm brown-black, layered shades ---------- */
 :root {
   color-scheme: dark;
-  --bg: #1b1815;          /* page */
-  --bg-deep: #151310;     /* recessed areas */
-  --surface: #24201c;     /* cards, panels */
-  --surface-2: #2d2823;   /* nested rows, table heads */
-  --surface-3: #37312b;   /* hover */
-  --border: #3a332c;
-  --border-soft: #2f2a24;
+  --bg: #1c1915;          /* page */
+  --bg-deep: #110f0c;     /* recessed areas */
+  --surface: #29241f;     /* cards, panels */
+  --surface-2: #362f29;   /* nested rows, table heads */
+  --surface-3: #433a32;   /* hover */
+  --border: #483f36;
+  --border-soft: #2e2822;
   --text: #f1ebe2;
   --text-soft: #d6cdc1;
   --muted: #a39888;
@@ -21,11 +21,11 @@
 }
 
 /* One muted colour per main tab. Inside a tab, only that colour is used. */
-.tone-home       { --c: #d9a866; } /* warm gold */
-.tone-situations { --c: #93bf8f; } /* sage */
-.tone-numbers    { --c: #e2917f; } /* terracotta */
-.tone-acronyms   { --c: #aa9de0; } /* lavender */
-.tone-licences   { --c: #82b3d4; } /* dusty blue */
+.tone-home       { --c: #60a5fa; } /* blue */
+.tone-situations { --c: #34d399; } /* emerald */
+.tone-numbers    { --c: #f472b6; } /* pink */
+.tone-acronyms   { --c: #a78bfa; } /* violet */
+.tone-licences   { --c: #fbbf24; } /* amber */
 .tone-sources    { --c: #b5a896; } /* stone */
 
 /* ---------- Base ---------- */
@@ -68,7 +68,7 @@ strong { color: var(--text); }
 .brand-mark {
   display: grid; place-items: center;
   width: 36px; height: 36px; border-radius: 10px;
-  background: #d9a866;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
   color: var(--on-accent); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em;
 }
 .side-links { display: flex; flex-direction: column; gap: 0.2rem; }

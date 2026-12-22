@@ -3,43 +3,40 @@ import path from "node:path";
 import GithubSlugger from "github-slugger";
 
 export type IconName =
-  | "key" | "signpost" | "roundabout" | "lanes" | "car" | "alert" | "siren" | "parking"
-  | "gauge" | "book" | "id" | "sources" | "home" | "list";
+  | "key" | "signpost" | "roundabout" | "lanes" | "road" | "car" | "school" | "people" | "bridge"
+  | "siren" | "moon" | "parking" | "signs" | "gauge" | "book" | "id" | "sources" | "home" | "list";
 
-export type Tone = "home" | "situations" | "numbers" | "acronyms" | "licences" | "sources";
+export type Tone = "home" | "situations" | "signs" | "numbers" | "acronyms" | "licences" | "sources";
+export type Group = "Start here" | "Situations" | "Reference";
 
-export type Situation = {
-  slug: string;
-  title: string;
-  short: string;
-  blurb: string;
-  icon: IconName;
+export type Doc = {
+  href: string;
+  title: string;      // page H1
+  navTitle: string;   // sidebar label
+  description: string;
+  group: Group;
   tone: Tone;
-  body: string;
+  icon: IconName;
+  body: string;       // markdown
 };
 
-export type Essential = { title: string; text: string; tone: Tone };
+export type Essential = { title: string; text: string };
+export type SearchEntry = { href: string; page: string; title: string; text: string };
 
-const SITUATIONS: { match: string; slug: string; short: string; blurb: string; icon: IconName; tone: Tone }[] = [
-  { match: "starting", slug: "starting", short: "Starting the car", blurb: "BINGO, then SMOG to pull out", icon: "key", tone: "situations" },
-  { match: "intersection", slug: "intersections", short: "Intersections", blurb: "SLOW, signs, lights, give way", icon: "signpost", tone: "situations" },
-  { match: "roundabout", slug: "roundabouts", short: "Roundabouts", blurb: "Who goes first, how to signal", icon: "roundabout", tone: "situations" },
-  { match: "changing lanes", slug: "changing-lanes", short: "Changing lanes", blurb: "SMOG, merging, crossing lanes", icon: "lanes", tone: "situations" },
-  { match: "on the move", slug: "on-the-move", short: "On the move", blurb: "Passing, cyclists, lights, phones", icon: "car", tone: "situations" },
-  { match: "bridges", slug: "buses-bridges-crashes", short: "Bridges & crashes", blurb: "One-lane bridges, crash duties, drugs", icon: "alert", tone: "situations" },
-  { match: "around people", slug: "people-emergencies", short: "People & emergencies", blurb: "Crossings, school buses, sirens", icon: "siren", tone: "situations" },
-  { match: "parking", slug: "parking", short: "Parking", blurb: "Distances to keep clear", icon: "parking", tone: "situations" },
+const SITUATIONS: { match: string; slug: string; nav: string; description: string; icon: IconName }[] = [
+  { match: "before you drive", slug: "starting", nav: "Before you drive", description: "Licence, seat belts, fitness to drive, then BINGO and SMOG.", icon: "key" },
+  { match: "intersection", slug: "intersections", nav: "Intersections", description: "SLOW, signs, lights, give way and U-turns.", icon: "signpost" },
+  { match: "roundabout", slug: "roundabouts", nav: "Roundabouts", description: "Who goes first and how to signal.", icon: "roundabout" },
+  { match: "changing lanes", slug: "changing-lanes", nav: "Changing lanes", description: "SMOG, merging and crossing lanes.", icon: "lanes" },
+  { match: "medians", slug: "lanes-and-motorways", nav: "Lanes & motorways", description: "Flush medians, bus lanes and motorways.", icon: "road" },
+  { match: "on the move", slug: "on-the-move", nav: "On the move", description: "Passing, cyclists, gravel, roadworks, phones.", icon: "car" },
+  { match: "schools", slug: "schools-and-buses", nav: "Schools & buses", description: "School buses, school zones and patrols.", icon: "school" },
+  { match: "people", slug: "people-and-crossings", nav: "People & crossings", description: "Pedestrian crossings and driveways.", icon: "people" },
+  { match: "bridges", slug: "bridges-and-railways", nav: "Bridges & railways", description: "One-lane bridges and railway crossings.", icon: "bridge" },
+  { match: "emergencies", slug: "emergencies-and-crashes", nav: "Emergencies & crashes", description: "Sirens, breakdowns and crash duties.", icon: "siren" },
+  { match: "night", slug: "night-and-weather", nav: "Night & weather", description: "Headlights, rain, fog, ice and glare.", icon: "moon" },
+  { match: "parking", slug: "parking", nav: "Parking", description: "Distances to keep clear and where not to park.", icon: "parking" },
 ];
-
-const ESSENTIAL_TONES: Tone[] = ["home"];
-
-export const SECTION_TONES = {
-  situations: "situations",
-  numbers: "numbers",
-  acronyms: "acronyms",
-  licences: "licences",
-  sources: "sources",
-} as const satisfies Record<string, Tone>;
 
 type Block = { title: string; lines: string[] };
 
@@ -47,10 +44,8 @@ function splitBy(lines: string[], prefix: string) {
   const before: string[] = [];
   const sections: Block[] = [];
   let cur: Block | null = null;
-  let inFence = false;
   for (const line of lines) {
-    if (line.startsWith("```")) inFence = !inFence;
-    if (!inFence && line.startsWith(prefix)) {
+    if (line.startsWith(prefix)) {
       cur = { title: line.slice(prefix.length).trim(), lines: [] };
       sections.push(cur);
       continue;
@@ -66,15 +61,14 @@ function find(sections: Block[], keyword: string): Block {
   return s;
 }
 
-const text = (lines: string[]) => lines.join("\n").trim();
+const join = (lines: string[]) => lines.join("\n").trim();
+const plain = (s: string) => s.replace(/\*\*|__|`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim();
 
 function parse() {
   const raw = fs.readFileSync(path.join(process.cwd(), "content", "cheat-sheet.md"), "utf8");
   const lines = raw.replace(/\r\n/g, "\n").split("\n");
-
   const { before, sections } = splitBy(lines, "## ");
 
-  // Header: "# Title", then an optional date line, then intro paragraphs.
   const titleLine = before.find((l) => l.startsWith("# "));
   const title = titleLine ? titleLine.slice(2).trim() : "NZ driving cheat sheet";
   const rest = before.filter((l) => l !== titleLine);
@@ -84,50 +78,103 @@ function parse() {
     updated = rest[firstIdx].split("·")[0].replace(/@\S+/g, "").trim();
     rest.splice(firstIdx, 1);
   }
-  const intro = text(rest);
+  const intro = join(rest);
 
-  // Essentials: "1. **Bold.** Text"
   const ess = find(sections, "memorise");
   const essentials: Essential[] = [];
   for (const l of ess.lines) {
     const m = /^\d+\.\s+\*\*(.+?)\*\*\s*(.*)$/.exec(l.trim());
-    if (m) essentials.push({ title: m[1].trim(), text: m[2].trim(), tone: ESSENTIAL_TONES[essentials.length % ESSENTIAL_TONES.length] });
+    if (m) essentials.push({ title: m[1].trim().replace(/\.$/, ""), text: m[2].trim() });
   }
 
-  // Situations: every "### ..." under "When this happens".
   const sit = find(sections, "when this happens");
   const slugger = new GithubSlugger();
-  const situations: Situation[] = splitBy(sit.lines, "### ").sections.map((b) => {
+  const situations: Doc[] = splitBy(sit.lines, "### ").sections.map((b) => {
     const cfg = SITUATIONS.find((c) => b.title.toLowerCase().includes(c.match));
     return {
-      slug: cfg?.slug ?? slugger.slug(b.title),
+      href: `/situations/${cfg?.slug ?? slugger.slug(b.title)}`,
       title: b.title,
-      short: cfg?.short ?? b.title,
-      blurb: cfg?.blurb ?? "",
+      navTitle: cfg?.nav ?? b.title,
+      description: cfg?.description ?? "",
+      group: "Situations",
+      tone: "situations",
       icon: cfg?.icon ?? "list",
-      tone: cfg?.tone ?? "situations",
-      body: text(b.lines),
+      body: join(b.lines),
     };
   });
 
-  const page = (b: Block) => ({ title: b.title, body: text(b.lines) });
-
-  return {
-    title,
-    updated,
-    intro,
-    essentialsTitle: ess.title,
-    essentials,
-    situationsTitle: sit.title,
-    situations,
-    numbers: page(find(sections, "numbers")),
-    acronyms: page(find(sections, "acronym")),
-    licences: page(find(sections, "licence")),
-    sources: page(find(sections, "sources")),
+  const ref = (keyword: string, href: string, navTitle: string, tone: Tone, icon: IconName, description: string): Doc => {
+    const b = find(sections, keyword);
+    return { href, title: b.title, navTitle, description, group: "Reference", tone, icon, body: join(b.lines) };
   };
+
+  const docs: Doc[] = [
+    { href: "/", title, navTitle: "Overview", description: "What this is and how to use it.", group: "Start here", tone: "home", icon: "home", body: intro },
+    { href: "/situations", title: ess.title, navTitle: "Key rules", description: "The rules to memorise, and every situation.", group: "Situations", tone: "situations", icon: "list", body: "" },
+    ...situations,
+    ref("signs", "/signs", "Signs & markings", "signs", "signs", "Sign shapes and colours, and lines on the road."),
+    ref("numbers", "/numbers", "Numbers", "numbers", "gauge", "Speed limits, alcohol, child seats, distances."),
+    ref("acronym", "/acronyms", "Acronyms", "acronyms", "book", "Memory aids like BINGO and SMOG, and terms like WoF."),
+    ref("licence", "/licences", "Licences", "licences", "id", "Learner and restricted conditions, and 2027 changes."),
+    ref("sources", "/sources", "Sources", "sources", "sources", "Where these rules come from."),
+  ];
+
+  return { title, updated, intro, essentials, docs, situations, search: buildSearch(docs, essentials) };
+}
+
+function buildSearch(docs: Doc[], essentials: Essential[]): SearchEntry[] {
+  const out: SearchEntry[] = [];
+  for (const d of docs) {
+    if (d.href === "/sources") continue;
+    out.push({ href: d.href, page: d.navTitle, title: d.title, text: d.description });
+    const lines = d.body.split("\n");
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i].trim();
+      if (l.startsWith("|")) {
+        if (/^\|[\s:|-]+\|$/.test(l)) continue;                         // separator row
+        if (/^\|[\s:|-]+\|$/.test((lines[i + 1] ?? "").trim())) continue; // header row
+        const cells = l.slice(1, -1).split("|").map((c) => plain(c));
+        out.push({ href: d.href, page: d.navTitle, title: cells[0], text: cells.slice(1).join(" — ") });
+      } else if (/^(\d+\.|-)\s+/.test(l)) {
+        const t = plain(l.replace(/^(\d+\.|-)\s+/, ""));
+        out.push({ href: d.href, page: d.navTitle, title: t.length > 70 ? t.slice(0, 70) + "…" : t, text: t });
+      }
+    }
+  }
+  for (const e of essentials) out.push({ href: "/situations", page: "Key rules", title: e.title, text: e.text });
+  return out;
 }
 
 let cache: ReturnType<typeof parse> | null = null;
 export function getSheet() {
   return (cache ??= parse());
+}
+
+export function getDoc(href: string) {
+  const { docs } = getSheet();
+  const i = docs.findIndex((d) => d.href === href);
+  if (i < 0) throw new Error(`No doc for ${href}`);
+  return { doc: docs[i], prev: docs[i - 1], next: docs[i + 1] };
+}
+
+/** "### " headings inside a page body, for the "On this page" list. */
+export function headingsOf(body: string) {
+  const slugger = new GithubSlugger();
+  return body
+    .split("\n")
+    .filter((l) => l.startsWith("### "))
+    .map((l) => {
+      const text = plain(l.slice(4));
+      return { text, id: slugger.slug(text) };
+    });
+}
+
+export type NavGroup = { name: Group; items: { href: string; label: string; tone: Tone; icon: IconName }[] };
+
+export function getNav(): NavGroup[] {
+  const groups: Group[] = ["Start here", "Situations", "Reference"];
+  return groups.map((name) => ({
+    name,
+    items: getSheet().docs.filter((d) => d.group === name).map((d) => ({ href: d.href, label: d.navTitle, tone: d.tone, icon: d.icon })),
+  }));
 }

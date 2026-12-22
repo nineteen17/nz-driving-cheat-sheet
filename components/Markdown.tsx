@@ -1,4 +1,6 @@
+import Link from "next/link";
 import ReactMarkdown from "react-markdown";
+import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
 /* Adds data-label to each table cell (from its column header) so tables can
@@ -38,7 +40,7 @@ export function Markdown({ children }: { children: string }) {
     <div className="prose">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeTableLabels]}
+        rehypePlugins={[rehypeSlug, rehypeTableLabels]}
         components={{
           table: ({ node, ...props }) => (
             <div className="table-wrap">
@@ -46,6 +48,7 @@ export function Markdown({ children }: { children: string }) {
             </div>
           ),
           a: ({ node, href, ...props }) => {
+            if (href?.startsWith("/")) return <Link href={href} {...props} />;
             const external = !!href && /^https?:/.test(href);
             return (
               <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...props} />

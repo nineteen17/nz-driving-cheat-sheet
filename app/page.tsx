@@ -1,35 +1,41 @@
-import { LinkCard } from "@/components/ui";
+import { DocList, DocPage } from "@/components/Doc";
+import { Markdown } from "@/components/Markdown";
 import { getSheet } from "@/lib/content";
-import { TABS } from "@/lib/nav";
 
 export default function Home() {
   const s = getSheet();
+  const situations = s.docs.filter((d) => d.group === "Situations");
+  const reference = s.docs.filter((d) => d.group === "Reference");
   return (
-    <div className="tone-home">
-      <section className="hero">
-        <p className="pill">Aotearoa New Zealand · Car drivers</p>
-        <h1>{s.title}</h1>
-        <div className="hero-lead">
-          <p>
-            The NZ road rules you actually need, in short tables you can read at a glance.
-            Pick a section below, find the situation you are in, then do what the row says.
-          </p>
-        </div>
-      </section>
+    <DocPage
+      href="/"
+      toc={[
+        { text: "How to use it", id: "how-to-use-it" },
+        { text: "Situations", id: "situations" },
+        { text: "Reference", id: "reference" },
+      ]}
+    >
+      <div className="prose">
+        <Markdown>{s.intro}</Markdown>
+        <p>
+          It covers the rules that matter most day to day, written as short, plain instructions.
+          It isn’t the whole road code.
+        </p>
 
-      <section className="section">
-        <h2 className="section-title">Sections</h2>
-        <ul className="card-grid">
-          {TABS.filter((t) => t.href !== "/").map((t) => (
-            <li key={t.href}>
-              <LinkCard href={t.href} title={t.label} sub={t.blurb} icon={t.icon} tone={t.tone} />
-            </li>
-          ))}
-          <li>
-            <LinkCard href="/sources" title="Sources" sub="Where these rules come from." icon="sources" tone="sources" />
-          </li>
+        <h2 id="how-to-use-it">How to use it</h2>
+        <ul>
+          <li>Start with <strong>Key rules</strong> and learn them by heart.</li>
+          <li>Out on the road, open the <strong>situation</strong> you are in and do what the row says.</li>
+          <li>Use <strong>search</strong> to jump straight to something, like “school bus” or “flush median”.</li>
         </ul>
-      </section>
-    </div>
+
+        <h2 id="situations">Situations</h2>
+      </div>
+      <DocList docs={situations} />
+      <div className="prose">
+        <h2 id="reference">Reference</h2>
+      </div>
+      <DocList docs={reference} />
+    </DocPage>
   );
 }

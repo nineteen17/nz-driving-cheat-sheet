@@ -1,24 +1,15 @@
 import {
-  AlertTriangle, ArrowLeftRight, BookOpen, Car, Gauge, House, IdCard, Key, Library,
-  List, RotateCw, Siren, Signpost, SquareParking, type LucideProps,
+  ArrowLeftRight, BookOpen, Car, Gauge, House, IdCard, Key, Library, List, Milestone,
+  Moon, RotateCw, School, Siren, Signpost, SquareParking, TrafficCone, TrainFront, Users,
+  type LucideProps,
 } from "lucide-react";
 import type { IconName } from "@/lib/content";
 
 const MAP = {
-  key: Key,
-  signpost: Signpost,
-  roundabout: RotateCw,
-  lanes: ArrowLeftRight,
-  car: Car,
-  alert: AlertTriangle,
-  siren: Siren,
-  parking: SquareParking,
-  gauge: Gauge,
-  book: BookOpen,
-  id: IdCard,
-  sources: Library,
-  home: House,
-  list: List,
+  key: Key, signpost: Signpost, roundabout: RotateCw, lanes: ArrowLeftRight, road: Milestone,
+  car: Car, school: School, people: Users, bridge: TrainFront, siren: Siren, moon: Moon,
+  parking: SquareParking, signs: TrafficCone, gauge: Gauge, book: BookOpen, id: IdCard,
+  sources: Library, home: House, list: List,
 } as const;
 
 export function Icon({ name, ...props }: { name: IconName } & LucideProps) {

@@ -246,18 +246,17 @@ Posted signs always win over the usual limits below.
 
 ### Memory aids, in the order of a drive
 
-Every one is a real word. BINGO, SPOT and SLOW were made up for this sheet, so an instructor won’t know them by name. None of them are law.
+BINGO and SLOW were made up for this sheet, so an instructor won’t know them by name. None of them are law.
 
 | Word | When | Stands for |
 | --- | --- | --- |
 | **POWDERY** | Before you get in | Petrol, Oil, Water, Damage, Electrics, Rubber (tyres), You (fit to drive?) |
 | **BINGO** | Starting the car | Brake, Ignition, No warning lights, Gear, Off with the handbrake |
 | **SMOG** | Pulling out or changing lanes | Signal, Mirrors, Over the shoulder, Go |
-| **SPOT** | The whole time you drive | Scan, Predict, Options, Take action |
+| **LADA** | Spotting a hazard | Look, Assess, Decide, Act |
 | **SLOW** | Coming up to an intersection | Signal, Lane, Observe, Wait or go |
-| **SCALP** | Choosing where to stop | Safe, Convenient And Legal Position |
 
-An instructor may use other names for the same checks: MSPSL (Mirror, Signal, Position, Speed, Look) for intersections, POM (Prepare, Observe, Move) for pulling out, or LADA (Look, Assess, Decide, Act) for hazards.
+An instructor may use other names for the same checks: MSPSL (Mirror, Signal, Position, Speed, Look) for intersections, or POM (Prepare, Observe, Move) for pulling out.
 
 ### Paperwork and car terms
 

@@ -110,7 +110,7 @@ function parse() {
 
   const docs: Doc[] = [
     { href: "/", title, navTitle: "Overview", description: "What this is and how to use it.", group: "Start here", tone: "home", icon: "home", body: intro },
-    { href: "/situations", title: ess.title, navTitle: "Key rules", description: "The rules to memorise, and every situation.", group: "Situations", tone: "situations", icon: "list", body: "" },
+    { href: "/situations", title: ess.title, navTitle: "Key rules", description: "The rules to memorise first.", group: "Situations", tone: "situations", icon: "list", body: "" },
     ...situations,
     ref("signs", "/signs", "Signs & markings", "signs", "signs", "Sign shapes and colours, and lines on the road."),
     ref("numbers", "/numbers", "Numbers", "numbers", "gauge", "Speed limits, alcohol, child seats, distances."),

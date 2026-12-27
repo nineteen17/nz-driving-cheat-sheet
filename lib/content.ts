@@ -3,7 +3,7 @@ import path from "node:path";
 import GithubSlugger from "github-slugger";
 
 export type IconName =
-  | "key" | "signpost" | "roundabout" | "lanes" | "road" | "car" | "school" | "people" | "bridge"
+  | "key" | "yield" | "signpost" | "roundabout" | "lanes" | "road" | "car" | "school" | "people" | "bridge"
   | "siren" | "moon" | "parking" | "signs" | "gauge" | "book" | "id" | "sources" | "home" | "list";
 
 export type Tone = "home" | "situations" | "signs" | "numbers" | "acronyms" | "licences" | "sources";
@@ -25,7 +25,8 @@ export type SearchEntry = { href: string; page: string; title: string; text: str
 
 const SITUATIONS: { match: string; slug: string; nav: string; description: string; icon: IconName }[] = [
   { match: "before you drive", slug: "starting", nav: "Before you drive", description: "Licence, seat belts, fitness to drive, then BIG HO and SMOG.", icon: "key" },
-  { match: "intersection", slug: "intersections", nav: "Intersections", description: "SLOW, signs, lights, give way and U-turns.", icon: "signpost" },
+  { match: "intersection", slug: "intersections", nav: "Intersections", description: "SLOW, signs, lights and U-turns.", icon: "signpost" },
+  { match: "give way rules", slug: "give-way", nav: "Give way rules", description: "Who goes first when signs and lights don’t decide it.", icon: "yield" },
   { match: "roundabout", slug: "roundabouts", nav: "Roundabouts", description: "Who goes first and how to signal.", icon: "roundabout" },
   { match: "changing lanes", slug: "changing-lanes", nav: "Changing lanes", description: "SMOG, merging and crossing lanes.", icon: "lanes" },
   { match: "medians", slug: "lanes-and-motorways", nav: "Lanes & motorways", description: "Flush medians, bus lanes and motorways.", icon: "road" },

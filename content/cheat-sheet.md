@@ -49,7 +49,7 @@ Then **SMOG** to pull out: Signal for at least 3 seconds, Mirrors, Over the shou
 3. **O**bserve: ease off and look all ways for signs, lights, cars, bikes and people.
 4. **W**ait or go: give way if you have to. Go only when it’s clear.
 
-Work down the table. Signs and lights come first. The give way rules decide it when nobody has a sign, or you both have the same one.
+Signs and lights come first. When they don’t settle it, use the [give way rules](/situations/give-way).
 
 | When | Do this |
 | --- | --- |
@@ -58,13 +58,39 @@ Work down the table. Signs and lights come first. The give way rules decide it w
 | Red light or red arrow | Stop behind the limit line. You can’t turn left on red. |
 | Green arrow | Go in that direction. Oncoming traffic is stopped. |
 | Yellow light | Stop, unless you are too close to stop safely. |
-| Flashing yellow light | The lights are out. Use the give way rules. |
+| Flashing yellow light | The lights are out. Use the [give way rules](/situations/give-way). |
 | Green light, but the exit is blocked | Wait behind the line. Don’t enter. |
-| You are turning, they are going straight | You give way. |
-| You are turning right, they are oncoming and turning left | You give way. |
-| You are leaving the side road of a T | You give way to everyone on the through road. |
-| None of the above fits | Give way to your right. |
 | You want to do a U-turn | Only where it’s allowed and you can see clearly. Give way to all traffic and people. |
+
+### Give way rules
+
+Use these when signs and lights don’t decide who goes. A police officer directing traffic overrides all of them.
+
+**Check them in this order:**
+
+1. **Signs and lights first.** Obey any stop sign, give way sign or traffic light.
+2. **Turning gives way to straight.** If you are turning, give way to every vehicle that isn’t turning.
+3. **Right gives way to left.** If you are turning right, give way to oncoming vehicles turning left.
+4. **Top of the T goes first.** Coming out of the side road of a T, give way to everyone on the through road.
+5. **Otherwise, give way to your right.** When nothing above settles it, the vehicle on your right goes first.
+
+| When | Who gives way |
+| --- | --- |
+| You face a stop sign, they face a give way sign | You do. Give way signs go before stop signs. |
+| You both face the same sign, or no sign | Use rules 2 to 5 above. |
+| You are turning, they are going straight | You do. |
+| You are turning right, they are oncoming and turning left | You do. |
+| You are turning right, they are oncoming and going straight | You do. |
+| You are both turning right from opposite directions | Neither. Pass in front of each other, right side to right side. |
+| You are on the side road of a T, they are on the through road | You do, whichever way either of you is going. |
+| Crossroads with no signs, both going straight | Give way to the vehicle on your right. |
+| Traffic lights are out (flashing yellow or dark) | Treat it as having no signs. Give way to your right. |
+| You are turning and people are crossing the road you are turning into | You do. A green light doesn’t override this. |
+| Entering or leaving a driveway | You give way to people on the footpath, then to all road traffic. |
+| Your lane is ending, or you are changing lanes | You do. Merge like a zip where two lanes become one. |
+| Bus pulling out from a stop, limit 60 km/h or less | You do. |
+| Emergency vehicle with siren or flashing lights | You do. Pull over and stop if you need to. |
+| Train coming at a level crossing | You always do. |
 
 ### At a roundabout
 
@@ -291,7 +317,7 @@ This is a memory aid, not the full road code.
 Newer rules and crash duties: [October 2026 road rules, RNZ](https://www.rnz.co.nz/news/community/1662993/explainer-what-you-need-to-know-about-road-rules-changing-on-1-october), [one-lane bridges, NZTA](https://nzta.govt.nz/roadcode/general-road-code/about-driving/giving-way/giving-way-on-one-lane-bridges), [crashes, NZTA](https://nzta.govt.nz/roadcode/general-road-code/about-driver-responsibility/crashes), [roadside drug testing, 1News](https://www.1news.co.nz/2026/06/26/roadside-drug-testing-rolls-out-nationwide-what-you-need-to-know/).
 
 - [Land Transport (Road User) Rule 2004](https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2004/427/en/latest/): the law behind most rows
-- [Give way rules summary, Drive](https://drive.govt.nz/assets/docs/guides/give-way-rules-summary.pdf)
+- [Give way rules summary, Drive](https://drive.govt.nz/assets/docs/guides/give-way-rules-summary.pdf) and [the give way rules, NZTA](https://nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/giving-way/the-give-way-rules)
 - [Road User Rule questions and answers, NZTA](https://www.nzta.govt.nz/resources/rules/road-user-2004-qa)
 - NZTA road code: [following distance](https://nzta.govt.nz/roadcode/general-road-code/about-driving/key-driving-skills/following-distance), [speed limits](https://nzta.govt.nz/roadcode/general-road-code/about-limits/speed-limits), [cyclists](https://nzta.govt.nz/roadcode/general-road-code/about-other-road-users/sharing-the-road/sharing-the-road-with-cyclists), [alcohol](https://nzta.govt.nz/roadcode/general-road-code/about-limits/alcohol-and-drugs-limits), [turning and flush medians](https://www.nzta.govt.nz/roadcode/general-road-code/about-driving/key-driving-skills/turning), [using lanes](https://www.nzta.govt.nz/roadcode/general-road-code/about-driving/key-driving-skills/using-lanes-correctly)
 - [School speed limits, NZTA](https://www.nzta.govt.nz/driving-skills/safe-driving-habits/following-speed-limits/state-highway-speed-management/schools-and-kura-speed-limits)

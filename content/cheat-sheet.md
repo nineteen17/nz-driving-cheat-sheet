@@ -51,6 +51,10 @@ Then **SMOG** to pull out: Signal for at least 3 seconds, Mirrors, Over the shou
 
 Signs and lights come first. When they don’t settle it, use the [give way rules](/situations/give-way).
 
+```diagram
+signs stop-vs-giveway
+```
+
 | When | Do this |
 | --- | --- |
 | Stop sign | Stop completely, every time. Then give way. |
@@ -61,6 +65,12 @@ Signs and lights come first. When they don’t settle it, use the [give way rule
 | Flashing yellow light | The lights are out. Use the [give way rules](/situations/give-way). |
 | Green light, but the exit is blocked | Wait behind the line. Don’t enter. |
 | You want to do a U-turn | Only where it’s allowed and you can see clearly. Give way to all traffic and people. |
+
+The three you’ll use most at intersections:
+
+```diagram
+turning right-left t-intersection
+```
 
 ### Give way rules
 
@@ -74,6 +84,10 @@ Use these when signs and lights don’t decide who goes. A police officer direct
 4. **Top of the T goes first.** Coming out of the side road of a T, give way to everyone on the through road.
 5. **Otherwise, give way to your right.** When nothing above settles it, the vehicle on your right goes first.
 
+```diagram
+signs turning right-left t-intersection give-way-right
+```
+
 | When | Who gives way |
 | --- | --- |
 | You face a stop sign, they face a give way sign | You do. Give way signs go before stop signs. |
@@ -81,16 +95,21 @@ Use these when signs and lights don’t decide who goes. A police officer direct
 | You are turning, they are going straight | You do. |
 | You are turning right, they are oncoming and turning left | You do. |
 | You are turning right, they are oncoming and going straight | You do. |
-| You are both turning right from opposite directions | Neither. Pass in front of each other, right side to right side. |
+| You are both turning right from opposite directions | Neither. Turn in front of each other, as your paths don’t normally cross. |
 | You are on the side road of a T, they are on the through road | You do, whichever way either of you is going. |
 | Crossroads with no signs, both going straight | Give way to the vehicle on your right. |
 | Traffic lights are out (flashing yellow or dark) | Treat it as having no signs. Give way to your right. |
-| You are turning and people are crossing the road you are turning into | You do. A green light doesn’t override this. |
+| You are turning at traffic lights and people are crossing the road you are turning into | You do, even on a green light. |
+| You are turning left and people are crossing the road you are turning into | Check for them before you turn, and give way. |
 | Entering or leaving a driveway | You give way to people on the footpath, then to all road traffic. |
 | Your lane is ending, or you are changing lanes | You do. Merge like a zip where two lanes become one. |
 | Bus pulling out from a stop, limit 60 km/h or less | You do. |
 | Emergency vehicle with siren or flashing lights | You do. Pull over and stop if you need to. |
 | Train coming at a level crossing | You always do. |
+
+```diagram
+stop-vs-giveway both-right
+```
 
 ### At a roundabout
 

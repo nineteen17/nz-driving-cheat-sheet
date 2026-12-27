@@ -40,38 +40,6 @@ Then **SMOG** to pull out: Signal for at least 3 seconds, Mirrors, Over the shou
 
 **In a manual:** press the clutch down with the brake before you turn the key, then choose first gear. Do SMOG with the handbrake still on. Bring the clutch up to the biting point, then release the handbrake as you go. This also stops you rolling back on a hill.
 
-### At an intersection
-
-**Every time you approach one, go SLOW:**
-
-1. **S**ignal: check your mirrors, then indicate for at least 3 seconds if you are turning.
-2. **L**ane: get into the correct position early.
-3. **O**bserve: ease off and look all ways for signs, lights, cars, bikes and people.
-4. **W**ait or go: give way if you have to. Go only when it’s clear.
-
-Signs and lights come first. When they don’t settle it, use the [give way rules](/situations/give-way).
-
-```diagram
-signs stop-vs-giveway
-```
-
-| When | Do this |
-| --- | --- |
-| Stop sign | Stop completely, every time. Then give way. |
-| Give way sign | Slow down, stop if you need to, and give way. |
-| Red light or red arrow | Stop behind the limit line. You can’t turn left on red. |
-| Green arrow | Go in that direction. Oncoming traffic is stopped. |
-| Yellow light | Stop, unless you are too close to stop safely. |
-| Flashing yellow light | The lights are out. Use the [give way rules](/situations/give-way). |
-| Green light, but the exit is blocked | Wait behind the line. Don’t enter. |
-| You want to do a U-turn | Only where it’s allowed and you can see clearly. Give way to all traffic and people. |
-
-The three you’ll use most at intersections:
-
-```diagram
-turning right-left t-intersection
-```
-
 ### Give way rules
 
 Use these when signs and lights don’t decide who goes. A police officer directing traffic overrides all of them.
@@ -109,6 +77,38 @@ signs turning right-left t-intersection give-way-right
 
 ```diagram
 stop-vs-giveway both-right
+```
+
+### At an intersection
+
+**Every time you approach one, go SLOW:**
+
+1. **S**ignal: check your mirrors, then indicate for at least 3 seconds if you are turning.
+2. **L**ane: get into the correct position early.
+3. **O**bserve: ease off and look all ways for signs, lights, cars, bikes and people.
+4. **W**ait or go: give way if you have to. Go only when it’s clear.
+
+Signs and lights come first. When they don’t settle it, use the [give way rules](/situations/give-way).
+
+```diagram
+signs stop-vs-giveway
+```
+
+| When | Do this |
+| --- | --- |
+| Stop sign | Stop completely, every time. Then give way. |
+| Give way sign | Slow down, stop if you need to, and give way. |
+| Red light or red arrow | Stop behind the limit line. You can’t turn left on red. |
+| Green arrow | Go in that direction. Oncoming traffic is stopped. |
+| Yellow light | Stop, unless you are too close to stop safely. |
+| Flashing yellow light | The lights are out. Use the [give way rules](/situations/give-way). |
+| Green light, but the exit is blocked | Wait behind the line. Don’t enter. |
+| You want to do a U-turn | Only where it’s allowed and you can see clearly. Give way to all traffic and people. |
+
+The three you’ll use most at intersections:
+
+```diagram
+turning right-left t-intersection
 ```
 
 ### At a roundabout

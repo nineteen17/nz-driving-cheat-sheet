@@ -125,6 +125,20 @@ Give way to vehicles already on it and those coming from your right.
 rb-giveway rb-left rb-straight rb-right
 ```
 
+**Roundabouts with two or more lanes.** Lane arrows always decide. With no arrows:
+
+| Going | Lane to use |
+| --- | --- |
+| Left, less than halfway round | Left lane |
+| Straight, halfway round | Any lane not marked for another direction |
+| Right, more than halfway round | Right lane |
+
+Stay in your lane all the way round, and leave into the matching lane. Signal the same way as on a single-lane roundabout. Watch for cars in the lane beside you, especially when you leave from the inside lane.
+
+```diagram
+mrb-left mrb-straight mrb-right
+```
+
 ### Changing lanes: SMOG
 
 **Say it as you do it: Signal, Mirrors, Over the shoulder, Go.**
@@ -340,6 +354,7 @@ This is a memory aid, not the full road code.
 Newer rules and crash duties: [October 2026 road rules, RNZ](https://www.rnz.co.nz/news/community/1662993/explainer-what-you-need-to-know-about-road-rules-changing-on-1-october), [one-lane bridges, NZTA](https://nzta.govt.nz/roadcode/general-road-code/about-driving/giving-way/giving-way-on-one-lane-bridges), [crashes, NZTA](https://nzta.govt.nz/roadcode/general-road-code/about-driver-responsibility/crashes), [roadside drug testing, 1News](https://www.1news.co.nz/2026/06/26/roadside-drug-testing-rolls-out-nationwide-what-you-need-to-know/).
 
 - [Land Transport (Road User) Rule 2004](https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2004/427/en/latest/): the law behind most rows
+- [Giving way at roundabouts, NZTA](https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/giving-way/giving-way-at-roundabouts) and [Know your way around roundabouts, NZTA](https://www.nzta.govt.nz/assets/resources/know-your-way-around-roundabouts/docs/know-your-way-around-roundabouts.pdf)
 - [Give way rules summary, Drive](https://drive.govt.nz/assets/docs/guides/give-way-rules-summary.pdf) and [the give way rules, NZTA](https://nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/giving-way/the-give-way-rules)
 - [Road User Rule questions and answers, NZTA](https://www.nzta.govt.nz/resources/rules/road-user-2004-qa)
 - NZTA road code: [following distance](https://nzta.govt.nz/roadcode/general-road-code/about-driving/key-driving-skills/following-distance), [speed limits](https://nzta.govt.nz/roadcode/general-road-code/about-limits/speed-limits), [cyclists](https://nzta.govt.nz/roadcode/general-road-code/about-other-road-users/sharing-the-road/sharing-the-road-with-cyclists), [alcohol](https://nzta.govt.nz/roadcode/general-road-code/about-limits/alcohol-and-drugs-limits), [turning and flush medians](https://www.nzta.govt.nz/roadcode/general-road-code/about-driving/key-driving-skills/turning), [using lanes](https://www.nzta.govt.nz/roadcode/general-road-code/about-driving/key-driving-skills/using-lanes-correctly)

@@ -199,10 +199,13 @@ export function GiveWayDiagram({ name }: { name: string }) {
 }
 
 export function DiagramGrid({ names }: { names: string[] }) {
-  const rb = names.every((n) => n in ROUNDABOUTS);
+  const rb = names.every((n) => n in ROUNDABOUTS || n in MULTI);
   return (
     <div className="gw-grid">
-      {names.map((n) => (n in ROUNDABOUTS ? <RoundaboutDiagram key={n} name={n} /> : <GiveWayDiagram key={n} name={n} />))}
+      {names.map((n) =>
+        n in ROUNDABOUTS ? <RoundaboutDiagram key={n} name={n} />
+        : n in MULTI ? <MultiLaneDiagram key={n} name={n} />
+        : <GiveWayDiagram key={n} name={n} />)}
       {rb ? (
         <p className="gw-legend">
           <span><i className="dot you" /> You</span>
@@ -330,6 +333,114 @@ export function RoundaboutDiagram({ name }: { name: string }) {
           <path key={i} d={c.path} fill="none"
             stroke={c.you ? "var(--c)" : OTHER} strokeWidth={3} strokeLinecap="round"
             strokeDasharray={c.order === 2 ? "2 7" : undefined} opacity={c.order === 2 ? 0.9 : 0.75}
+            markerEnd={`url(#${mid}-${c.you ? "you" : "other"})`} />
+        ))}
+        {d.cars.map((c, i) => <CarShape key={i} car={c} id={`${mid}-${i}`} />)}
+        {d.signals.map((s, i) => <IndicatorBadge key={i} s={s} />)}
+      </svg>
+      <figcaption>
+        <strong>{d.title}</strong>
+        <span>{d.caption}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------------- Multi-lane roundabouts ----------------
+   Two lanes each way. Northbound: left (kerb) lane x=90, right lane x=110.
+   Westbound: left lane y=150. Eastbound: right lane y=110.
+   Circulating: outer lane track r=58 (used from the left lane),
+   inner lane track r=38 (used from the right lane). Clockwise. */
+
+const OUT = 58, INN = 38;
+const pr = (r: number, deg: number) => {
+  const a = (deg * Math.PI) / 180;
+  return { x: 120 + r * Math.cos(a), y: 120 + r * Math.sin(a) };
+};
+const ps = (r: number, deg: number) => { const p = pr(r, deg); return `${p.x.toFixed(1)} ${p.y.toFixed(1)}`; };
+const arcR = (r: number, from: number, to: number) => {
+  const span = (to - from + 360) % 360;
+  return `A${r} ${r} 0 ${span > 180 ? 1 : 0} 1 ${ps(r, to)}`;
+};
+// angle where a lane centre line meets a track
+const deg = (rad: number) => (rad * 180) / Math.PI;
+const vAngle = (r: number, x: number, south: boolean) => { const dx = x - 120, dy = Math.sqrt(r * r - dx * dx) * (south ? 1 : -1); return (deg(Math.atan2(dy, dx)) + 360) % 360; };
+const hAngle = (r: number, y: number, east: boolean) => { const dy = y - 120, dx = Math.sqrt(r * r - dy * dy) * (east ? 1 : -1); return (deg(Math.atan2(dy, dx)) + 360) % 360; };
+
+const L_IN = vAngle(OUT, 90, true);     // left lane entry
+const R_IN = vAngle(INN, 110, true);    // right lane entry
+const MP = {
+  leftLeft: `M90 214 L${ps(OUT, L_IN)} ${arcR(OUT, L_IN, hAngle(OUT, 150, false))} L6 150`,
+  leftStraight: `M90 214 L${ps(OUT, L_IN)} ${arcR(OUT, L_IN, vAngle(OUT, 90, false))} L90 6`,
+  rightStraight: `M110 214 L${ps(INN, R_IN)} ${arcR(INN, R_IN, vAngle(INN, 110, false))} L110 6`,
+  rightRight: `M110 214 L${ps(INN, R_IN)} ${arcR(INN, R_IN, hAngle(INN, 110, true))} L234 110`,
+};
+const LEFT_CAR = { x: 90, y: 214, rot: 0 };
+const RIGHT_CAR = { x: 110, y: 214, rot: 0 };
+
+export const MULTI: Record<string, RbSpec> = {
+  "mrb-left": {
+    title: "Two lanes · going left",
+    caption: "Use the left lane. Signal left on the way in, stay in the outside lane, and leave into the left lane.",
+    cars: [{ dir: "N", you: true, pos: LEFT_CAR, path: MP.leftLeft }],
+    signals: [{ side: "L", x: 62, y: 214 }],
+  },
+  "mrb-straight": {
+    title: "Two lanes · going straight",
+    caption: "Either lane, unless arrows say otherwise. Stay in your lane all the way through. No signal in, signal left as you pass the exit before yours.",
+    cars: [
+      { dir: "N", you: true, pos: LEFT_CAR, path: MP.leftStraight },
+      { dir: "N", pos: RIGHT_CAR, path: MP.rightStraight },
+    ],
+    signals: [{ side: "L", ...pr(OUT, 183) }, { side: "L", ...pr(INN, 208) }],
+  },
+  "mrb-right": {
+    title: "Two lanes · going right",
+    caption: "Use the right lane. Signal right on the way in, stay in the inside lane, and signal left as you pass the exit before yours.",
+    cars: [{ dir: "N", you: true, pos: RIGHT_CAR, path: MP.rightRight }],
+    signals: [{ side: "R", x: 178, y: 214 }, { side: "L", ...pr(INN, 278) }],
+  },
+};
+
+export function MultiLaneDiagram({ name }: { name: string }) {
+  const d = MULTI[name];
+  if (!d) return null;
+  const mid = `arrow-${name}`;
+  return (
+    <figure className="gw-fig">
+      <svg viewBox="0 0 240 240" role="img" aria-label={`${d.title}. ${d.caption}`}>
+        <defs>
+          {[["you", "var(--c)"], ["other", OTHER]].map(([k, col]) => (
+            <marker key={k} id={`${mid}-${k}`} viewBox="0 0 10 10" refX={6} refY={5} markerWidth={5} markerHeight={5} orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill={col} />
+            </marker>
+          ))}
+        </defs>
+        <rect width={240} height={240} fill="var(--bg-deep)" />
+        <rect x={0} y={80} width={240} height={80} fill="var(--surface-2)" />
+        <rect x={80} y={0} width={80} height={240} fill="var(--surface-2)" />
+        <circle cx={120} cy={120} r={74} fill="var(--surface-2)" />
+        {/* circulating lane divider */}
+        <circle cx={120} cy={120} r={48} fill="none" stroke="#fff" strokeOpacity={0.35} strokeWidth={1.2} strokeDasharray="5 6" />
+        <circle cx={120} cy={120} r={26} fill="var(--bg-deep)" stroke="var(--border)" strokeWidth={2} />
+        {/* centre lines (between directions) */}
+        <g stroke="var(--faint)" strokeWidth={2}>
+          <line x1={120} y1={0} x2={120} y2={46} />
+          <line x1={120} y1={194} x2={120} y2={240} />
+          <line x1={0} y1={120} x2={46} y2={120} />
+          <line x1={194} y1={120} x2={240} y2={120} />
+        </g>
+        {/* lane lines (same direction) */}
+        <g stroke="#fff" strokeOpacity={0.35} strokeWidth={1.2} strokeDasharray="6 6">
+          <line x1={100} y1={0} x2={100} y2={50} /><line x1={140} y1={0} x2={140} y2={50} />
+          <line x1={100} y1={190} x2={100} y2={240} /><line x1={140} y1={190} x2={140} y2={240} />
+          <line x1={0} y1={100} x2={50} y2={100} /><line x1={0} y1={140} x2={50} y2={140} />
+          <line x1={190} y1={100} x2={240} y2={100} /><line x1={190} y1={140} x2={240} y2={140} />
+        </g>
+        <line x1={80} y1={196} x2={120} y2={196} stroke="#fff" strokeWidth={2.5} strokeDasharray="5 4" opacity={0.85} />
+        {d.cars.map((c, i) => (
+          <path key={i} d={c.path} fill="none"
+            stroke={c.you ? "var(--c)" : OTHER} strokeWidth={3} strokeLinecap="round" opacity={0.8}
             markerEnd={`url(#${mid}-${c.you ? "you" : "other"})`} />
         ))}
         {d.cars.map((c, i) => <CarShape key={i} car={c} id={`${mid}-${i}`} />)}

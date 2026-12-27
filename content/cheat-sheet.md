@@ -29,13 +29,12 @@ Check you are fit to drive before you get in.
 | You have taken drugs, or medicine that makes you drowsy | Don’t drive. Police can saliva-test any driver, without needing a reason. |
 | You feel sleepy | Pull over somewhere safe and nap, or swap drivers. |
 
-**Starting the car: BINGO, then SMOG.** First set your seat and mirrors, and put your seatbelt on.
+**Starting the car: BIG HO, then SMOG.** First set your seat and mirrors, and put your seatbelt on.
 
 1. **B**rake: right foot firmly on the brake, and keep it there.
-2. **I**gnition: turn the key, or press the start button.
-3. **N**o warning lights: check that none stay on.
-4. **G**ear: Drive, or Reverse if you are backing out.
-5. **O**ff with the handbrake. Your foot is still on the brake.
+2. **I**gnition: turn the key, or press the start button. Check no warning lights stay on.
+3. **G**ear: Drive, or Reverse if you are backing out.
+4. **H**andbrake **O**ff. Your foot is still on the brake.
 
 Then **SMOG** to pull out: Signal for at least 3 seconds, Mirrors, Over the shoulder, Go. Ease off the brake and press the accelerator gently.
 
@@ -246,12 +245,12 @@ Posted signs always win over the usual limits below.
 
 ### Memory aids, in the order of a drive
 
-BINGO and SLOW were made up for this sheet, so an instructor won’t know them by name. None of them are law.
+BIG HO and SLOW were made up for this sheet, so an instructor won’t know them by name. None of them are law.
 
 | Word | When | Stands for |
 | --- | --- | --- |
 | **POWDERY** | Before you get in | Petrol, Oil, Water, Damage, Electrics, Rubber (tyres), You (fit to drive?) |
-| **BINGO** | Starting the car | Brake, Ignition, No warning lights, Gear, Off with the handbrake |
+| **BIG HO** | Starting the car | Brake, Ignition (check warning lights), Gear, Handbrake Off |
 | **SMOG** | Pulling out or changing lanes | Signal, Mirrors, Over the shoulder, Go |
 | **LADA** | Spotting a hazard | Look, Assess, Decide, Act |
 | **SLOW** | Coming up to an intersection | Signal, Lane, Observe, Wait or go |

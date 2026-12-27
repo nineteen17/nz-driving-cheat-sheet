@@ -24,7 +24,7 @@ export type Essential = { title: string; text: string };
 export type SearchEntry = { href: string; page: string; title: string; text: string };
 
 const SITUATIONS: { match: string; slug: string; nav: string; description: string; icon: IconName }[] = [
-  { match: "before you drive", slug: "starting", nav: "Before you drive", description: "Licence, seat belts, fitness to drive, then BINGO and SMOG.", icon: "key" },
+  { match: "before you drive", slug: "starting", nav: "Before you drive", description: "Licence, seat belts, fitness to drive, then BIG HO and SMOG.", icon: "key" },
   { match: "intersection", slug: "intersections", nav: "Intersections", description: "SLOW, signs, lights, give way and U-turns.", icon: "signpost" },
   { match: "roundabout", slug: "roundabouts", nav: "Roundabouts", description: "Who goes first and how to signal.", icon: "roundabout" },
   { match: "changing lanes", slug: "changing-lanes", nav: "Changing lanes", description: "SMOG, merging and crossing lanes.", icon: "lanes" },
@@ -114,7 +114,7 @@ function parse() {
     ...situations,
     ref("signs", "/signs", "Signs & markings", "signs", "signs", "Sign shapes and colours, and lines on the road."),
     ref("numbers", "/numbers", "Numbers", "numbers", "gauge", "Speed limits, alcohol, child seats, distances."),
-    ref("acronym", "/acronyms", "Acronyms", "acronyms", "book", "Memory aids like BINGO and SMOG, and terms like WoF."),
+    ref("acronym", "/acronyms", "Acronyms", "acronyms", "book", "Memory aids like BIG HO and SMOG, and terms like WoF."),
     ref("licence", "/licences", "Licences", "licences", "id", "Learner and restricted conditions, and 2027 changes."),
     ref("sources", "/sources", "Sources", "sources", "sources", "Where these rules come from."),
   ];

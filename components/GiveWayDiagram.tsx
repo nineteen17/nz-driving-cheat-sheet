@@ -90,7 +90,7 @@ export const DIAGRAMS: Record<string, DiagramSpec> = {
     ],
     signs: [
       { kind: "stop", x: 66, y: 174 },
-      { kind: "giveway", x: 66, y: 66 },
+      { kind: "giveway", x: 72, y: 56 },
     ],
   },
   "both-right": {

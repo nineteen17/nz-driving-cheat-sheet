@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { DiagramGrid } from "./GiveWayDiagram";
+import { DiagramButton } from "./DiagramButton";
 
 /* Adds data-label to each table cell (from its column header) so tables can
    collapse into stacked cards on small screens. */
@@ -58,6 +59,7 @@ export function Markdown({ children }: { children: string }) {
             </div>
           ),
           a: ({ node, href, ...props }) => {
+            if (href?.startsWith("#diagram:")) return <DiagramButton names={href.slice(9).split(",")} />;
             if (href?.startsWith("/")) return <Link href={href} {...props} />;
             const external = !!href && /^https?:/.test(href);
             return (

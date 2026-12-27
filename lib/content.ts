@@ -63,7 +63,7 @@ function find(sections: Block[], keyword: string): Block {
 }
 
 const join = (lines: string[]) => lines.join("\n").trim();
-const plain = (s: string) => s.replace(/\*\*|__|`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim();
+const plain = (s: string) => s.replace(/\s*\[[^\]]*\]\(#diagram:[^)]*\)/g, "").replace(/\*\*|__|`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim();
 
 function parse() {
   const raw = fs.readFileSync(path.join(process.cwd(), "content", "cheat-sheet.md"), "utf8");

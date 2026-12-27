@@ -56,17 +56,23 @@ Use these when signs and lights don’t decide who goes. A police officer direct
 signs turning right-left t-intersection give-way-right
 ```
 
+**When you go first.** The same rules, from the other side. Still check they are actually giving way before you go.
+
+```diagram
+go-straight go-left go-t go-right-side go-sign
+```
+
 | When | Who gives way |
 | --- | --- |
-| You face a stop sign, they face a give way sign | You do. Give way signs go before stop signs. |
+| You face a stop sign, they face a give way sign | You do. Give way signs go before stop signs. [diagram](#diagram:stop-vs-giveway) |
 | You both face the same sign, or no sign | Use rules 2 to 5 above. |
-| You are turning, they are going straight | You do. |
-| You are turning right, they are oncoming and turning left | You do. |
-| You are turning right, they are oncoming and going straight | You do. |
-| You are both turning right from opposite directions | Neither. Turn in front of each other, as your paths don’t normally cross. |
-| You are on the side road of a T, they are on the through road | You do, whichever way either of you is going. |
-| Crossroads with no signs, both going straight | Give way to the vehicle on your right. |
-| Traffic lights are out (flashing yellow or dark) | Treat it as having no signs. Give way to your right. |
+| You are turning, they are going straight | You do. [diagram](#diagram:turning) |
+| You are turning right, they are oncoming and turning left | You do. [diagram](#diagram:right-left) |
+| You are turning right, they are oncoming and going straight | You do. [diagram](#diagram:turning) |
+| You are both turning right from opposite directions | Neither. Turn in front of each other, as your paths don’t normally cross. [diagram](#diagram:both-right) |
+| You are on the side road of a T, they are on the through road | You do, whichever way either of you is going. [diagram](#diagram:t-intersection,go-t) |
+| Crossroads with no signs, both going straight | Give way to the vehicle on your right. [diagram](#diagram:give-way-right,go-right-side) |
+| Traffic lights are out (flashing yellow or dark) | Treat it as having no signs. Give way to your right. [diagram](#diagram:give-way-right) |
 | You are turning at traffic lights and people are crossing the road you are turning into | You do, even on a green light. |
 | You are turning left and people are crossing the road you are turning into | Check for them before you turn, and give way. |
 | Entering or leaving a driveway | You give way to people on the footpath, then to all road traffic. |
@@ -96,7 +102,7 @@ signs stop-vs-giveway
 
 | When | Do this |
 | --- | --- |
-| Stop sign | Stop completely, every time. Then give way. |
+| Stop sign | Stop completely, every time. Then give way. [diagram](#diagram:signs,go-sign) |
 | Give way sign | Slow down, stop if you need to, and give way. |
 | Red light or red arrow | Stop behind the limit line. You can’t turn left on red. |
 | Green arrow | Go in that direction. Oncoming traffic is stopped. |
@@ -105,10 +111,16 @@ signs stop-vs-giveway
 | Green light, but the exit is blocked | Wait behind the line. Don’t enter. |
 | You want to do a U-turn | Only where it’s allowed and you can see clearly. Give way to all traffic and people. |
 
-The three you’ll use most at intersections:
+The ones you’ll use most at intersections. When you give way:
 
 ```diagram
 turning right-left t-intersection
+```
+
+When you go first:
+
+```diagram
+go-straight go-left go-t go-right-side
 ```
 
 ### At a roundabout
@@ -117,9 +129,9 @@ Give way to vehicles already on it and those coming from your right.
 
 | Going | Signal on the way in | Signal on the way out |
 | --- | --- | --- |
-| Left, first exit | Left | Keep left on |
-| Straight ahead | None | Left as you pass the exit before yours |
-| Right, or full circle | Right | Left as you pass the exit before yours |
+| Left, first exit | Left | Keep left on [diagram](#diagram:rb-left) |
+| Straight ahead | None | Left as you pass the exit before yours [diagram](#diagram:rb-straight) |
+| Right, or full circle | Right | Left as you pass the exit before yours [diagram](#diagram:rb-right) |
 
 ```diagram
 rb-giveway rb-left rb-straight rb-right
@@ -129,9 +141,9 @@ rb-giveway rb-left rb-straight rb-right
 
 | Going | Lane to use |
 | --- | --- |
-| Left, less than halfway round | Left lane |
-| Straight, halfway round | Any lane not marked for another direction |
-| Right, more than halfway round | Right lane |
+| Left, less than halfway round | Left lane [diagram](#diagram:mrb-left) |
+| Straight, halfway round | Any lane not marked for another direction [diagram](#diagram:mrb-straight) |
+| Right, more than halfway round | Right lane [diagram](#diagram:mrb-right) |
 
 Stay in your lane all the way round, and leave into the matching lane. Signal the same way as on a single-lane roundabout. Watch for cars in the lane beside you, especially when you leave from the inside lane.
 

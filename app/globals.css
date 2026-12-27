@@ -241,6 +241,26 @@ button { font: inherit; }
   border: 1.5px solid var(--muted); font-size: 0.7rem; color: var(--text);
 }
 .gw-legend b.sq { border-radius: 5px; border-color: var(--c); color: var(--c); font-size: 0.6rem; }
+.diagram-btn {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  margin-left: 0.4rem; padding: 0.12rem 0.55rem;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-radius: 999px; color: var(--c);
+  font-size: 0.75rem; font-weight: 650; cursor: pointer; vertical-align: 0.05em;
+  white-space: nowrap;
+}
+.diagram-btn:hover { background: color-mix(in srgb, var(--c) 24%, transparent); }
+.diagram-modal {
+  width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+  padding: 0; border: 1px solid var(--border); border-radius: 16px;
+  background: var(--bg); color: var(--text-soft);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+}
+.diagram-modal::backdrop { background: rgba(8, 6, 4, 0.7); backdrop-filter: blur(3px); }
+.diagram-modal-inner { position: relative; padding: 3rem 1rem 1rem; }
+.diagram-close { position: absolute; top: 0.4rem; right: 0.4rem; }
+.diagram-modal .gw-grid { margin: 0; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .rule-fig { display: block; max-width: 300px; margin-top: 0.75rem; }
 
 /* Page link list */

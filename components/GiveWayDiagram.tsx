@@ -30,6 +30,7 @@ const CAR_POS: Record<Dir, { x: number; y: number; rot: number }> = {
 // Paths start at the car centre.
 const P = {
   N_straight: "M100 196 L100 6",
+  N_left: "M100 196 L100 160 C100 150 90 140 80 140 L6 140",
   N_right: "M100 196 L100 160 C100 145 145 100 160 100 L234 100",
   S_straight: "M140 44 L140 234",
   S_left: "M140 44 L140 80 C140 90 150 100 160 100 L234 100",
@@ -40,6 +41,48 @@ const P = {
 };
 
 export const DIAGRAMS: Record<string, DiagramSpec> = {
+  "go-straight": {
+    title: "You go first · going straight",
+    caption: "You’re going straight, they’re oncoming and turning right across you. They wait for you.",
+    cars: [
+      { dir: "N", path: P.N_straight, you: true, order: 1 },
+      { dir: "S", path: P.S_right, order: 2 },
+    ],
+  },
+  "go-left": {
+    title: "You go first · turning left",
+    caption: "You’re turning left, they’re oncoming and turning right into the same road. They wait for you.",
+    cars: [
+      { dir: "N", path: P.N_left, you: true, order: 1 },
+      { dir: "S", path: P.S_right, order: 2 },
+    ],
+  },
+  "go-t": {
+    title: "You go first · on the through road",
+    caption: "You’re on the top of the T. They’re coming out of the side road, so they wait for you.",
+    t: true,
+    cars: [
+      { dir: "E", path: P.E_straight, you: true, order: 1 },
+      { dir: "N", path: P.N_right, order: 2 },
+    ],
+  },
+  "go-right-side": {
+    title: "You go first · they’re on your left",
+    caption: "No signs, both going straight. You’re on their right, so they give way to you.",
+    cars: [
+      { dir: "N", path: P.N_straight, you: true, order: 1 },
+      { dir: "E", path: P.E_straight, order: 2 },
+    ],
+  },
+  "go-sign": {
+    title: "You go first · they have the sign",
+    caption: "They face a stop sign and you have none. They must stop and wait for you.",
+    cars: [
+      { dir: "N", path: P.N_straight, you: true, order: 1 },
+      { dir: "E", path: P.E_straight, order: 2 },
+    ],
+    signs: [{ kind: "stop", x: 72, y: 56 }],
+  },
   signs: {
     title: "Rule 1 · Signs first",
     caption: "You have a stop sign and they don’t. They go first, even though they’re on your left.",

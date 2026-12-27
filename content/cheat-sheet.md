@@ -121,6 +121,10 @@ Give way to vehicles already on it and those coming from your right.
 | Straight ahead | None | Left as you pass the exit before yours |
 | Right, or full circle | Right | Left as you pass the exit before yours |
 
+```diagram
+rb-giveway rb-left rb-straight rb-right
+```
+
 ### Changing lanes: SMOG
 
 **Say it as you do it: Signal, Mirrors, Over the shoulder, Go.**

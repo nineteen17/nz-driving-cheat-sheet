@@ -240,6 +240,7 @@ button { font: inherit; }
   display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
   border: 1.5px solid var(--muted); font-size: 0.7rem; color: var(--text);
 }
+.gw-legend b.sq { border-radius: 5px; border-color: var(--c); color: var(--c); font-size: 0.6rem; }
 .rule-fig { display: block; max-width: 300px; margin-top: 0.75rem; }
 
 /* Page link list */

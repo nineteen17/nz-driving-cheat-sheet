@@ -8,6 +8,7 @@ type Car = {
   path: string;          // SVG path from the car through the intersection
   you?: boolean;
   order?: 1 | 2 | "go";  // 1 = goes first, 2 = waits, "go" = both go
+  pos?: { x: number; y: number; rot: number };
 };
 type Sign = { kind: "stop" | "giveway"; x: number; y: number };
 
@@ -106,7 +107,7 @@ export const DIAGRAMS: Record<string, DiagramSpec> = {
 const OTHER = "#e3dbd0";
 
 function CarShape({ car, id }: { car: Car; id: string }) {
-  const p = CAR_POS[car.dir];
+  const p = car.pos ?? CAR_POS[car.dir];
   const fill = car.you ? "var(--c)" : OTHER;
   return (
     <g transform={`translate(${p.x} ${p.y}) rotate(${p.rot})`}>
@@ -198,15 +199,146 @@ export function GiveWayDiagram({ name }: { name: string }) {
 }
 
 export function DiagramGrid({ names }: { names: string[] }) {
+  const rb = names.every((n) => n in ROUNDABOUTS);
   return (
     <div className="gw-grid">
-      {names.map((n) => <GiveWayDiagram key={n} name={n} />)}
+      {names.map((n) => (n in ROUNDABOUTS ? <RoundaboutDiagram key={n} name={n} /> : <GiveWayDiagram key={n} name={n} />))}
+      {rb ? (
+        <p className="gw-legend">
+          <span><i className="dot you" /> You</span>
+          <span><i className="dot other" /> Other driver</span>
+          <span><b className="sq">◀</b> signal left here</span>
+          <span><b className="sq">▶</b> signal right here</span>
+          <span>Traffic goes round clockwise</span>
+        </p>
+      ) : (
       <p className="gw-legend">
         <span><i className="dot you" /> You</span>
         <span><i className="dot other" /> Other driver</span>
         <span><b>1</b> goes first</span>
         <span><b>2</b> waits (dotted path)</span>
       </p>
+      )}
     </div>
+  );
+}
+
+/* ---------------- Roundabouts ----------------
+   Centre (120,120). Traffic circulates CLOCKWISE (NZ drives on the left).
+   SVG arcs with sweep-flag 1 run clockwise on screen. */
+
+const R = 50;
+const pt = (deg: number) => {
+  const a = (deg * Math.PI) / 180;
+  return `${(120 + R * Math.cos(a)).toFixed(1)} ${(120 + R * Math.sin(a)).toFixed(1)}`;
+};
+const xy = (deg: number) => {
+  const a = (deg * Math.PI) / 180;
+  return { x: 120 + R * Math.cos(a), y: 120 + R * Math.sin(a) };
+};
+const arc = (from: number, to: number) => {
+  const span = (to - from + 360) % 360;
+  return `A${R} ${R} 0 ${span > 180 ? 1 : 0} 1 ${pt(to)}`;
+};
+// Where lane centres meet the circulating track.
+const ENTRY_S = 113.58;  // northbound lane x=100, entering from the south
+const EXIT_W = 156.42;   // westbound lane y=140
+const EXIT_N = 246.42;   // northbound lane x=100
+const EXIT_E = 336.42;   // eastbound lane y=100
+
+const YOU_START = "M100 212 L" + pt(ENTRY_S) + " ";
+const RB_PATH = {
+  left: YOU_START + arc(ENTRY_S, EXIT_W) + " L6 140",
+  straight: YOU_START + arc(ENTRY_S, EXIT_N) + " L100 6",
+  right: YOU_START + arc(ENTRY_S, EXIT_E) + " L234 100",
+};
+
+type Indicator = { side: "L" | "R"; x: number; y: number };
+type RbSpec = { title: string; caption: string; cars: Car[]; signals: Indicator[] };
+
+const YOU_CAR = { x: 100, y: 212, rot: 0 };
+const ENTRY_SIGNAL = { x: 64, y: 212 };
+
+export const ROUNDABOUTS: Record<string, RbSpec> = {
+  "rb-giveway": {
+    title: "Give way to your right",
+    caption: "Give way to anyone already on the roundabout, coming round from your right. Go when there’s a gap.",
+    cars: [
+      { dir: "N", you: true, order: 2, pos: YOU_CAR, path: RB_PATH.straight },
+      { dir: "N", order: 1, pos: { ...xy(40), rot: 220 }, path: "M" + pt(40) + " " + arc(40, EXIT_W) + " L6 140" },
+    ],
+    signals: [],
+  },
+  "rb-left": {
+    title: "Going left (first exit)",
+    caption: "Signal left on the way in, and keep it on until you’ve left.",
+    cars: [{ dir: "N", you: true, pos: YOU_CAR, path: RB_PATH.left }],
+    signals: [{ side: "L", ...ENTRY_SIGNAL }],
+  },
+  "rb-straight": {
+    title: "Going straight ahead",
+    caption: "No signal on the way in. Signal left as you pass the exit before yours.",
+    cars: [{ dir: "N", you: true, pos: YOU_CAR, path: RB_PATH.straight }],
+    signals: [{ side: "L", ...xy(190) }],
+  },
+  "rb-right": {
+    title: "Going right, or full circle",
+    caption: "Signal right on the way in. Signal left as you pass the exit before yours.",
+    cars: [{ dir: "N", you: true, pos: YOU_CAR, path: RB_PATH.right }],
+    signals: [{ side: "R", ...ENTRY_SIGNAL }, { side: "L", ...xy(282) }],
+  },
+};
+
+function IndicatorBadge({ s }: { s: Indicator }) {
+  return (
+    <g transform={`translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})`}>
+      <rect x={-10} y={-10} width={20} height={20} rx={5} fill="var(--bg-deep)" stroke="var(--c)" strokeWidth={2} />
+      <path d={s.side === "L" ? "M-5 0 L4 -6 L4 6 Z" : "M5 0 L-4 -6 L-4 6 Z"} fill="var(--c)" />
+      <title>{s.side === "L" ? "Signal left" : "Signal right"}</title>
+    </g>
+  );
+}
+
+export function RoundaboutDiagram({ name }: { name: string }) {
+  const d = ROUNDABOUTS[name];
+  if (!d) return null;
+  const mid = `arrow-${name}`;
+  return (
+    <figure className="gw-fig">
+      <svg viewBox="0 0 240 240" role="img" aria-label={`${d.title}. ${d.caption}`}>
+        <defs>
+          {[["you", "var(--c)"], ["other", OTHER]].map(([k, col]) => (
+            <marker key={k} id={`${mid}-${k}`} viewBox="0 0 10 10" refX={6} refY={5} markerWidth={5} markerHeight={5} orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill={col} />
+            </marker>
+          ))}
+        </defs>
+        <rect width={240} height={240} fill="var(--bg-deep)" />
+        <rect x={0} y={80} width={240} height={80} fill="var(--surface-2)" />
+        <rect x={80} y={0} width={80} height={240} fill="var(--surface-2)" />
+        <circle cx={120} cy={120} r={74} fill="var(--surface-2)" />
+        <circle cx={120} cy={120} r={28} fill="var(--bg-deep)" stroke="var(--border)" strokeWidth={2} />
+        <g stroke="var(--faint)" strokeWidth={1.5} strokeDasharray="8 7" opacity={0.8}>
+          <line x1={120} y1={0} x2={120} y2={44} />
+          <line x1={120} y1={196} x2={120} y2={240} />
+          <line x1={0} y1={120} x2={44} y2={120} />
+          <line x1={196} y1={120} x2={240} y2={120} />
+        </g>
+        {/* give way line at your entry */}
+        <line x1={80} y1={192} x2={120} y2={192} stroke="#fff" strokeWidth={2.5} strokeDasharray="5 4" opacity={0.85} />
+        {d.cars.map((c, i) => (
+          <path key={i} d={c.path} fill="none"
+            stroke={c.you ? "var(--c)" : OTHER} strokeWidth={3} strokeLinecap="round"
+            strokeDasharray={c.order === 2 ? "2 7" : undefined} opacity={c.order === 2 ? 0.9 : 0.75}
+            markerEnd={`url(#${mid}-${c.you ? "you" : "other"})`} />
+        ))}
+        {d.cars.map((c, i) => <CarShape key={i} car={c} id={`${mid}-${i}`} />)}
+        {d.signals.map((s, i) => <IndicatorBadge key={i} s={s} />)}
+      </svg>
+      <figcaption>
+        <strong>{d.title}</strong>
+        <span>{d.caption}</span>
+      </figcaption>
+    </figure>
   );
 }
